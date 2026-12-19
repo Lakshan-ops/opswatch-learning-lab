@@ -5,3 +5,5 @@
 **What broke:** Permission denied when I removed my own read permission; opsuser refused sudo; nginx failed to start after I broke its config. I found the nginx cause in the logs with journalctl.
 
 **What's next (Week 2):** SSH keys, running my own service, and more practice reading logs.
+
+**what I learn** so this week more fun i think it's lot of things to study 
