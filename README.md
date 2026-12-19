@@ -10,7 +10,7 @@ every step: commands, failures, and fixes.
 
 ## Progress
 - [x] Day 0 – Lab VM created and updated, first command journal
-- [ ] Week 1 – Linux basics: filesystem, users, permissions, services
+- [x] Week 1 – Linux basics: filesystem, users, permissions, services
 - [ ] Week 2 – SSH keys and service logs
 - [ ] Week 3 – Networking troubleshooting
 - [ ] Week 4 – Python health-check CLI

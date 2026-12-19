@@ -45,3 +45,20 @@
 | sudo groupdel testers | Deletes a group | Group gone |
 
 **sudo vs su:** sudo runs one command as admin. su switches to another user until exit.
+
+## Saturday – 19 Dec 2026: packages, services and nginx
+
+| Command | What it does | What I saw |
+|---|---|---|
+| sudo apt update | Refreshes the list of available software | Package lists updated |
+| sudo apt install -y nginx | Installs the nginx web server | nginx installed |
+| systemctl status nginx | Checks whether the service is running | active (running) |
+| curl localhost | Fetches the web page in the terminal | HTML with "Welcome to nginx!" |
+| sudo systemctl stop nginx, then curl | Switches the service off | Connection refused |
+| sudo systemctl start nginx | Switches it back on | Page came back |
+| sudo cp nginx.conf nginx.conf.bak | Backs up the config before changing it | Backup made |
+| echo "this is broken;" \| sudo tee -a nginx.conf | Breaks the config on purpose | Line added to the end |
+| sudo systemctl restart nginx | Restarts so nginx reads its config | Job for nginx.service failed |
+| sudo journalctl -u nginx -n 20 | Reads the service's recent logs | unknown directive, with the line number |
+| sudo nginx -t | Tests the config without starting | Pointed at the same bad line |
+| cp nginx.conf.bak nginx.conf, then restart | Restores the backup | syntax is ok, page back |
