@@ -62,3 +62,20 @@
 | sudo journalctl -u nginx -n 20 | Reads the service's recent logs | unknown directive, with the line number |
 | sudo nginx -t | Tests the config without starting | Pointed at the same bad line |
 | cp nginx.conf.bak nginx.conf, then restart | Restores the backup | syntax is ok, page back |
+
+## Monday – 21 Dec 2026: SSH keys
+
+| Command | What it does | What I saw |
+|---|---|---|
+| ls -l ~/.ssh | Lists my existing SSH keys | Checked before making a new one, so I didn't overwrite my GitHub key |
+| ssh-keygen -t ed25519 -f ~/.ssh/opslab_key -C "lakshan-opslab" | Creates a key pair just for opslab | Made opslab_key (private) and opslab_key.pub (public), plus a randomart picture |
+| ls -l ~/.ssh/opslab_key* | Shows the two key files | Private key is -rw------- (600): only I can read it |
+| multipass list | Shows the VM's IP address | 192.168.252.2 |
+| multipass exec ... authorized_keys | Puts my public key on the server | No output, which means it worked |
+| ssh -i ~/.ssh/opslab_key ubuntu@192.168.252.2 | Logs in with my key, no password | Asked to trust the server's fingerprint (yes), then the Ubuntu welcome message |
+| whoami && hostname | Checks where I am | ubuntu, opslab |
+| ~/.ssh/config entry "Host opslab" | Creates a shortcut | Now `ssh opslab` logs me straight in |
+
+**Mistake I made:** I first ran ssh-keygen inside the VM, so the key was created on the server instead of my Mac, and step 5 said "No such file or directory". Fix: exit to the Mac (prompt ends in %) and create the key there. Lesson: always check the prompt before running a command.
+
+**How it works:** the private key stays on my Mac and is never shared. The public key goes on the server in ~/.ssh/authorized_keys. On AWS, the public key is added for you when the server is created.
