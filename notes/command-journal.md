@@ -117,3 +117,22 @@
 | sed -i python3 -> python9, then restart | Breaks the config on purpose | Service failed |
 | sudo journalctl -u opswatch-web -n 20 | Reads the service's logs | No such file or directory, status=203/EXEC |
 | sed -i python9 -> python3, reload, restart | Fixes it | curl worked again |
+
+## Saturday – 26 Dec 2026: locking down SSH and running my own service
+
+| Command | What it does | What I saw |
+|---|---|---|
+| sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak | Backs up the SSH server settings | Backup made |
+| sudo sshd -T \| grep -E "passwordauthentication\|permitrootlogin" | Shows the settings SSH is actually using | Checked before and after the change |
+| printf ... \| sudo tee /etc/ssh/sshd_config.d/99-hardening.conf | Turns off password logins and root login | PasswordAuthentication no, PermitRootLogin no |
+| sudo sshd -t | Tests the SSH config | No output, config OK |
+| sudo systemctl restart ssh | Applies the new settings | Key login still worked |
+| ssh -o PubkeyAuthentication=no ... ubuntu@IP | Tries to log in with a password only | Permission denied (publickey): keys only now |
+| sudo tee /etc/systemd/system/opswatch-web.service | Creates my own service (Python web server on port 8080) | Service file written |
+| sudo systemctl daemon-reload | Makes systemd read new or changed service files | Needed after every edit |
+| sudo systemctl enable --now opswatch-web | Starts the service now and at every boot | active (running) |
+| curl localhost:8080 | Checks the service answers | <h1>OpsWatch test service</h1> |
+| sudo pkill -9 -f "http.server 8080" | Simulates a crash | New Main PID: systemd restarted it (Restart=on-failure) |
+| sed -i python3 -> python9, then restart | Breaks the config on purpose | Service failed |
+| sudo journalctl -u opswatch-web -n 20 | Reads the service's logs | No such file or directory, status=203/EXEC |
+| sed -i python9 -> python3, reload, restart | Fixes it | curl worked again |
