@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Private keys: never commit these
+*.pem
+id_rsa
+id_ed25519
